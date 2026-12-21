@@ -91,6 +91,7 @@ dependencies {
     implementation(project(":collector:media"))
     implementation(project(":collector:inputs"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:iptv"))
     implementation(project(":power"))
     implementation(project(":update"))
 
