@@ -154,6 +154,7 @@ fun HomeScreen(
     power: tv.lounge.power.PowerSetup,
     updates: tv.lounge.update.UpdateManager,
     notifications: NotificationSource = NoNotifications,
+    onOpenLiveTv: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -956,7 +957,7 @@ private fun HomeBody(
     Column(Modifier.fillMaxSize()) {
         TopBar(
             showTvControls = tvControlsShown.value,
-            showGuide = !snapshot.kids && (snapshot.rows + snapshot.hiddenRows).any { it.id == "live" },
+            showGuide = !snapshot.kids && (onOpenLiveTv != null || (snapshot.rows + snapshot.hiddenRows).any { it.id == "live" }),
             nowPlaying = nowPlaying,
             notifications = notices,
             offline = { offline() },
@@ -975,7 +976,7 @@ private fun HomeBody(
             onVoice = speak?.let { listen -> { listen(state.topBar.voice) } },
             askAi = state.askReady,
             onTvControls = { uiSounds?.open(); home.openOverlay(Overlay.TvControls) },
-            onGuide = { uiSounds?.open(); home.openOverlay(Overlay.Guide) },
+            onGuide = { uiSounds?.open(); if (onOpenLiveTv != null) onOpenLiveTv() else home.openOverlay(Overlay.Guide) },
             onNowPlaying = { uiSounds?.open(); home.openOverlay(Overlay.NowPlaying) },
             onNotifications = { uiSounds?.open(); home.openOverlay(Overlay.Notifications) },
             onOffline = { uiSounds?.open(); networkSettings?.let { runCatching { context.startActivity(it) } } },
