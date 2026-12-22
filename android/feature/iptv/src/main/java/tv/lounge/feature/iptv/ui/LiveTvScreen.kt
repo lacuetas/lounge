@@ -20,6 +20,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -221,7 +223,8 @@ private fun SyncSettingsDialog(
                 .width(520.dp)
                 .clip(RoundedCornerShape(16.dp))
                 .background(Color(0xFF181A20))
-                .padding(24.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(text = "IPTV Sync Settings", color = Color.White)
@@ -287,7 +290,7 @@ private fun SyncSettingsDialog(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 GroupChip(
-                    label = "Sync Now",
+                    label = "Save & Sync",
                     selected = true,
                     onClick = {
                         if (useXtream) {
