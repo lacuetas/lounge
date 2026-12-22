@@ -832,6 +832,7 @@ fun HomeScreen(
             soundThrough = { soundThrough() },
             speak = speak,
             hintedRow = hintedRow,
+            onOpenLiveTv = onOpenLiveTv,
         )
         HomeOverlays(
             home = home,
@@ -942,6 +943,7 @@ private fun HomeBody(
     soundThrough: () -> String?,
     speak: ((FocusRequester) -> Unit)?,
     hintedRow: State<String?>,
+    onOpenLiveTv: (() -> Unit)? = null,
 ) {
     val snapshot by snapshots
     val context = LocalContext.current
