@@ -202,7 +202,7 @@ fun LiveTvScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         val subtitle = syncState.errorMessage
                             ?: syncState.statusMessage
-                            ?: if (active != null) "CH ${active.channelNumber} • ${active.groupTitle ?: "Live"}" else "${channels.size} channels loaded"
+                            ?: if (active != null) "CH ${active.channelNumber} • ${active.groupName ?: "Live"}" else "${channels.size} channels loaded"
                         Text(
                             text = subtitle,
                             color = AccentCyan,
@@ -440,7 +440,7 @@ private fun ChannelGuideRow(
                     .padding(horizontal = 12.dp, vertical = 10.dp)
             ) {
                 Text(
-                    text = if (selected) "Press OK again for fullscreen" else (channel.groupTitle ?: "Live Broadcast"),
+                    text = if (selected) "Press OK again for fullscreen" else (channel.groupName ?: "Live Broadcast"),
                     color = TextMuted,
                     fontSize = 13.sp,
                     maxLines = 1,
