@@ -59,6 +59,13 @@ import tv.lounge.design.systemReducedMotion
 import tv.lounge.design.toArgbInt
 import tv.lounge.feature.home.HomeScreen
 import tv.lounge.feature.iptv.ui.LiveTvScreen
+import tv.lounge.feature.iptv.ui.AppsScreen
+import tv.lounge.feature.iptv.ui.LoungeTopNav
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import android.content.Intent
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -161,21 +168,40 @@ class MainActivity : ComponentActivity() {
                         tv.lounge.feature.home.LocalHolidayMarks provides uiPrefs.holidayMarks,
                         tv.lounge.feature.home.settings.LocalHoldWatch provides app.holds,
                     ) {
-                        var showLiveTv by remember { mutableStateOf(false) }
-                        if (showLiveTv) {
-                            BackHandler { showLiveTv = false }
-                            LiveTvScreen()
-                        } else {
-                            HomeScreen(
-                                core = core,
-                                platform = platform,
-                                prefs = prefs,
-                                uiPrefs = uiPrefs,
-                                power = power,
-                                updates = updates,
-                                notifications = NotificationFeed,
-                                onOpenLiveTv = { showLiveTv = true },
+                        var activeTab by remember { mutableStateOf("Home") }
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            LoungeTopNav(
+                                activeTab = activeTab,
+                                onSelectTab = { tab ->
+                                    if (tab == "Settings") {
+                                        startActivity(Intent(Settings.ACTION_SETTINGS))
+                                    } else {
+                                        activeTab = tab
+                                    }
+                                }
                             )
+                            when (activeTab) {
+                                "Live TV" -> {
+                                    BackHandler { activeTab = "Home" }
+                                    LiveTvScreen(modifier = Modifier.weight(1f))
+                                }
+                                "Apps" -> {
+                                    BackHandler { activeTab = "Home" }
+                                    AppsScreen(modifier = Modifier.weight(1f))
+                                }
+                                else -> {
+                                    HomeScreen(
+                                        core = core,
+                                        platform = platform,
+                                        prefs = prefs,
+                                        uiPrefs = uiPrefs,
+                                        power = power,
+                                        updates = updates,
+                                        notifications = NotificationFeed,
+                                        onOpenLiveTv = { activeTab = "Live TV" },
+                                    )
+                                }
+                            }
                         }
                     }
                 }

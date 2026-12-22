@@ -1,7 +1,6 @@
 package tv.lounge.feature.iptv.ui
 
 import android.content.Context
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -80,7 +79,6 @@ fun LiveTvScreen(
     var isFullscreen by remember { mutableStateOf(false) }
 
     if (isFullscreen && selectedChannel != null) {
-        BackHandler { isFullscreen = false }
         Box(
             modifier = modifier
                 .fillMaxSize()
@@ -89,6 +87,14 @@ fun LiveTvScreen(
             LiveStreamPlayer(
                 streamUrl = selectedChannel!!.streamUrl,
                 modifier = Modifier.fillMaxSize()
+            )
+            ActionButton(
+                label = "Exit Fullscreen",
+                primary = false,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(20.dp),
+                onClick = { isFullscreen = false }
             )
         }
         return
