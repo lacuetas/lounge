@@ -62,9 +62,6 @@ import tv.lounge.feature.iptv.ui.LiveTvScreen
 import tv.lounge.feature.iptv.ui.AppsScreen
 import tv.lounge.feature.iptv.ui.LoungeTopNav
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
-import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.remember
