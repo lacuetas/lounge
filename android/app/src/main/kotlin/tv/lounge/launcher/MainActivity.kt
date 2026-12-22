@@ -58,6 +58,10 @@ import tv.lounge.design.colors
 import tv.lounge.design.systemReducedMotion
 import tv.lounge.design.toArgbInt
 import tv.lounge.feature.home.HomeScreen
+import tv.lounge.feature.iptv.ui.LiveTvScreen
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import tv.lounge.feature.home.visualsFor
 import tv.lounge.feature.home.OtherHome
 import tv.lounge.feature.home.RecoveryReason
@@ -157,7 +161,22 @@ class MainActivity : ComponentActivity() {
                         tv.lounge.feature.home.LocalHolidayMarks provides uiPrefs.holidayMarks,
                         tv.lounge.feature.home.settings.LocalHoldWatch provides app.holds,
                     ) {
-                        HomeScreen(core = core, platform = platform, prefs = prefs, uiPrefs = uiPrefs, power = power, updates = updates, notifications = NotificationFeed)
+                        var showLiveTv by remember { mutableStateOf(false) }
+                        if (showLiveTv) {
+                            BackHandler { showLiveTv = false }
+                            LiveTvScreen()
+                        } else {
+                            HomeScreen(
+                                core = core,
+                                platform = platform,
+                                prefs = prefs,
+                                uiPrefs = uiPrefs,
+                                power = power,
+                                updates = updates,
+                                notifications = NotificationFeed,
+                                onOpenLiveTv = { showLiveTv = true },
+                            )
+                        }
                     }
                 }
             }
